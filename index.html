@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Compra Feliz</title>
+
+<style>
+
+/* ===== GENERAL ===== */
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#1976d2;
+    padding:20px;
+    text-align:center;
+    color:white;
+}
+
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-circulo{
+    width:60px;
+    height:60px;
+    background:#0d47a1;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:20px;
+    border:3px solid white;
+}
+
+.logo-texto{
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* ===== NAV ===== */
+nav{
+    background:#1565c0;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:12px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ===== SECCIONES ===== */
+section{
+    padding:50px;
+    text-align:center;
+}
+
+/* ===== INICIO ===== */
+.inicio{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.inicio-texto{
+    max-width:500px;
+}
+
+.inicio-texto h2{
+    color:#0d47a1;
+}
+
+.inicio img{
+    width:350px;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== PRODUCTOS ===== */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+button{
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ===== VIDEO ===== */
+video{
+    width:100%;
+    max-width:600px;
+    border-radius:15px;
+}
+
+/* ===== CONTACTO ===== */
+.contacto{
+    background:#1565c0;
+    color:white;
+}
+
+/* ===== CARRITO ===== */
+.boton-carrito{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#1565c0;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.carrito{
+    position:fixed;
+    right:-300px;
+    top:0;
+    width:280px;
+    height:100%;
+    background:white;
+    padding:15px;
+    box-shadow:-4px 0px 10px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+.carrito.activo{
+    right:0;
+}
+
+.finalizar{
+    width:100%;
+    margin-top:10px;
+    background:green;
+    color:white;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-circulo">LCF</div>
+        <div class="logo-texto">La Compra Feliz</div>
+    </div>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#video">Video</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="inicio">
+
+    <div class="inicio-texto">
+        <h2>Bienvenida a La Compra Feliz 💙</h2>
+        <p>
+            Encuentra todo lo que necesitas para tu hogar en un solo lugar.
+        </p>
+
+        <button onclick="document.getElementById('productos').scrollIntoView()">
+            Ver productos
+        </button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e">
+
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+<h2>Productos</h2>
+
+<div class="grid">
+
+<script>
+let productos = [
+["Arroz",20],["Frijol",22],["Azucar",18],["Sal",10],["Aceite",35],
+["Leche",25],["Pan",15],["Huevo",40],["Queso",50],["Jamon",45],
+["Refresco",20],["Agua",12],["Jugo",18],["Galletas",14],["Chocolate",22],
+["Cafe",60],["Te",30],["Sopa",12],["Atun",18],["Mayonesa",28],
+["Catsup",26],["Mostaza",20],["Cereal",45],["Avena",30],["Yogurt",20],
+["Mantequilla",38],["Harina",22],["Gelatina",10],["Dulces",15],["Paletas",12],
+["Helado",35],["Papas",18],["Tortillas",20],["Chiles",15],["Tomate",18],
+["Cebolla",16],["Papa",14],["Zanahoria",12],["Manzana",25],["Platano",20]
+];
+
+for(let p of productos){
+document.write(`
+<div class="card">
+<h3>${p[0]}</h3>
+<p>$${p[1]}</p>
+<button onclick="agregar('${p[0]}',${p[1]})">Agregar</button>
+</div>
+`);
+}
+</script>
+
+</div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+<h2>Conoce nuestra tienda</h2>
+
+<video controls>
+    <source src="tienda.mp4" type="video/mp4">
+    Tu navegador no soporta video
+</video>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+<h2>Contacto</h2>
+<p>📍 Ecatepec, México</p>
+<p>📞 55 1234 5678</p>
+
+<h3>⏰ Horario</h3>
+<p>Lunes a Viernes: 8:00 AM - 9:00 PM</p>
+<p>Sábados y Domingos: 9:00 AM - 8:00 PM</p>
+</section>
+
+<!-- CARRITO -->
+<div class="boton-carrito" onclick="toggleCarrito()">🛒</div>
+
+<div class="carrito" id="carrito">
+<h3>Carrito</h3>
+<div id="lista"></div>
+<p>Total: $<span id="total">0</span></p>
+<button class="finalizar" onclick="finalizarCompra()">Finalizar compra</button>
+</div>
+
+<footer>
+<p>© 2026 La Compra Feliz</p>
+</footer>
+
+<script>
+
+let total = 0;
+
+function agregar(nombre, precio){
+    let lista = document.getElementById("lista");
+    let item = document.createElement("div");
+    item.textContent = nombre + " - $" + precio;
+    lista.appendChild(item);
+
+    total += precio;
+    document.getElementById("total").textContent = total;
+}
+
+function toggleCarrito(){
+    document.getElementById("carrito").classList.toggle("activo");
+}
+
+function finalizarCompra(){
+    if(total === 0){
+        alert("Carrito vacio 🛒");
+    } else {
+        alert("Compra realizada 💙 Total: $" + total);
+        total = 0;
+        document.getElementById("lista").innerHTML="";
+        document.getElementById("total").textContent="0";
+    }
+}
+
+</script>
+
+</body>
+</html>
